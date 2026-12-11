@@ -46,11 +46,15 @@ async function flagMissedDoses() {
 
   
 
+exports.runScheduler = async () => {
+  await createDueDoses();
+  await flagMissedDoses();
+};
+
 exports.startScheduler = () => {
   cron.schedule("* * * * *", async () => {
     try {
-      await createDueDoses();
-      await flagMissedDoses();
+      await exports.runScheduler();
     } catch (err) {
       console.error("Scheduler error:", err.message);
     }

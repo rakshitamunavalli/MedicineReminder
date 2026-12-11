@@ -11,12 +11,13 @@ app.use(express.json());
 
 app.get("/", (req, res) => res.send("API is running"));
 app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/cron", require("./routes/cronRoutes"));
 
 
 const PORT = process.env.PORT || 5000;
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-  startScheduler();
+  if (!process.env.VERCEL) startScheduler();
 });
 
 app.use("/api/medicines", require("./routes/medicineRoutes"));
