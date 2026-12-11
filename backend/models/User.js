@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, minlength: 6, select: false },
     role: { type: String, enum: ["patient", "caregiver"], required: true },
     timezone: { type: String, default: "Asia/Kolkata" },
+    caregiverEmail: { type: String, lowercase: true, trim: true },
   },
   { timestamps: true }
 );
