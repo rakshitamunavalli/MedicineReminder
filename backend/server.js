@@ -1,13 +1,13 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const connectDB = require("./Config/db");
+const connectDB = require("./config/db");
 const { startScheduler } = require("./jobs/doseScheduler");
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
-app.use("/api/doses", require("./routes/doseRoutes"));
+
 
 app.get("/", (req, res) => res.send("API is running"));
 app.use("/api/auth", require("./routes/authRoutes"));
